@@ -199,7 +199,7 @@ function buildPost(input) {
     contentHtml: markdownToHtml(bodyMarkdown),
     cta: {
       text: String(input.cta?.text ?? 'Ready to plan your best garden yet?').trim(),
-      href: normalizeUrl(input.cta?.href, 'https://www.mygardenplanner.app'),
+      href: normalizeUrl(input.cta?.href, 'https://www.mygardenplanner.app/try'),
       label: String(input.cta?.label ?? 'Start planning your garden ->').trim(),
     },
   };
