@@ -34,6 +34,7 @@
   <script defer src="/_vercel/speed-insights/script.js"></script>
   <link rel="stylesheet" href="/assets/home-autumn.css" />
   <link rel="stylesheet" href="/assets/magazine-popup.css" />
+  <style>.season-bar a{color:#edc88f;text-decoration:underline;text-underline-offset:3px;margin-left:15px}.magazine-popup__content.season-popup__content{align-self:center;position:static}.season-popup__content .magazine-popup__list{padding:0}.season-popup__content h2{text-wrap:balance}.season-popup__content .magazine-popup__fine a{color:var(--orange);text-decoration:underline}</style>
   <link rel="canonical" href="https://www.cozygrowgarden.com/" />
   <meta name="theme-color" content="#344332" />
     <!-- Microsoft Clarity -->
@@ -56,7 +57,13 @@
   <symbol id="i-tasks" viewBox="0 0 24 24"><path d="m3 6 1.5 1.5L7 4m-4 9 1.5 1.5L7 11m-4 9 1.5 1.5L7 18M11 6h10M11 13h10M11 20h10"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
 </defs></svg>
-<div class="season-bar"><span>A fresh season. A little inspiration.</span><button type="button" data-magazine-open>Get your free autumn magazine <span aria-hidden="true">↗</span></button></div>
+<!-- Christmas offer until 6 January, then the demo garden. The date switch is automatic. -->
+<div class="season-bar" data-season="christmas"><span>Give a year, get a month free.</span><a href="/christmas?offer=1">See the Christmas gift, until 6 January <span aria-hidden="true">↗</span></a></div>
+<div class="season-bar" data-season="after" hidden><span>This year, start your garden on time.</span><a href="https://www.mygardenplanner.app/try">Try the demo garden, no signup <span aria-hidden="true">↗</span></a></div>
+<script>
+  window.cozySeason = Date.now() < Date.parse('2027-01-07T00:00:00+01:00') ? 'christmas' : 'after';
+  document.querySelectorAll('.season-bar[data-season]').forEach((bar) => { bar.hidden = bar.dataset.season !== window.cozySeason; });
+</script>
 <header class="topbar" id="topbar">
   <div class="wrap topbar__inner">
     <a href="/" class="brand" aria-label="CozyGrow Garden home"><span class="brand__mark"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><use href="#i-leaf"/></svg></span><span>CozyGrow<small>Garden</small></span></a>
@@ -164,6 +171,30 @@
 <section class="final-cta" aria-labelledby="final-title"><div class="wrap final-cta__inner"><div><p class="eyebrow">Make a little room for growing</p><h2 id="final-title">Your next season<br>starts with <em>a little plan.</em></h2><p>Come meet your garden companion. There’s a planted patch waiting for you to explore.</p></div><div class="final-cta__action"><a href="https://www.mygardenplanner.app/try" class="btn btn--white">Try the demo garden <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><use href="#i-arrow"/></svg></a><p>No signup to explore. Just a little curiosity.</p></div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footer__top"><a class="brand" href="/" aria-label="CozyGrow Garden home"><span class="brand__mark"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><use href="#i-leaf"/></svg></span>CozyGrow Garden</a><nav class="footer__links" aria-label="Footer navigation"><a href="/tips">Garden notes</a><a href="https://www.mygardenplanner.app/guide">App guide</a><a href="/imprint">Imprint</a><a href="/privacy">Privacy</a><a href="/write">Write</a></nav></div><div class="footer__bottom"><p>© 2026 CozyGrow Garden. Made for the joy of growing.</p><p>A little planning. A little patience. A lot to look forward to.</p></div></div></footer>
+
+<div class="magazine-popup" id="seasonPopup" role="dialog" aria-modal="true" aria-labelledby="seasonPopupTitle" hidden>
+  <div class="magazine-popup__dialog">
+    <div class="magazine-popup__media" aria-hidden="true"><img src="/assets/cozygrow-garden-path-popup.jpg" alt="" loading="lazy" width="720" height="1000"></div>
+    <div class="magazine-popup__content season-popup__content">
+      <button class="magazine-popup__close" type="button" data-season-close aria-label="Close">&times;</button>
+      <div data-season-panel="christmas">
+        <p class="magazine-popup__eyebrow">Christmas gift, until 6 January</p>
+        <h2 data-season-title>Give a year of growing.<br>Get a month free.</h2>
+        <p class="magazine-popup__lead">For the gardener who is already talking about tomatoes. A full year of CozyGrow Garden, from €29.99.</p>
+        <ul class="magazine-popup__list"><li>Arrives by email, nothing to wrap</li><li>Beds, plants, tasks and journal in one place</li><li>One month of the same plan free for you</li></ul>
+        <a class="btn btn--primary magazine-popup__submit" data-season-cta href="/christmas?offer=1">See the Christmas gift</a>
+        <p class="magazine-popup__fine">Just curious? <a href="https://www.mygardenplanner.app/try">Try the demo garden</a>, no signup needed.</p>
+      </div>
+      <div data-season-panel="after" hidden>
+        <p class="magazine-popup__eyebrow">A new garden year</p>
+        <h2 data-season-title>This year, start your garden on time.</h2>
+        <p class="magazine-popup__lead">Plan it now, while it is still cold outside. A planted demo garden is waiting for you to move things around.</p>
+        <ul class="magazine-popup__list"><li>Try a bed layout before you dig</li><li>See how much room each plant takes</li><li>No signup to look around</li></ul>
+        <a class="btn btn--primary magazine-popup__submit" data-season-cta href="https://www.mygardenplanner.app/try">Try the demo garden</a>
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="magazine-popup" id="autumnMagazinePopup" role="dialog" aria-modal="true" aria-labelledby="autumnMagazineTitle" aria-describedby="autumnMagazineDesc" hidden>
   <div class="magazine-popup__dialog">
@@ -389,12 +420,67 @@
     });
 
     window.CozyGrowAutumnMagazine = { open: () => openPopup('button') };
-    if (shouldAutoOpen) {
-      const delay = isFacebookTraffic || window.location.hash === '#magazine' ? 700 : 30000;
+    // Opens by itself only for links that ask for the magazine (#magazine). Everyone else gets the season popup.
+    if (shouldAutoOpen && window.location.hash === '#magazine') {
+      const delay = 700;
       window.setTimeout(() => {
         if (!readStorage('localStorage', submittedKey) && !readStorage('sessionStorage', dismissedKey)) openPopup('auto');
       }, delay);
     }
+  })();
+</script>
+
+<script>
+  // Season popup: once per visit, after 30 seconds, never on top of the magazine popup.
+  (() => {
+    const popup = document.getElementById('seasonPopup');
+    const magazine = document.getElementById('autumnMagazinePopup');
+    if (!popup || window.location.hash === '#magazine') return;
+    const season = window.cozySeason;
+    const key = 'cozygrowSeasonPopupSeen';
+    let seen = false;
+    try { seen = Boolean(window.sessionStorage.getItem(key)); } catch (error) { /* Storage can be blocked. */ }
+    if (seen) return;
+    const track = (name) => { try { if (typeof window.clarity === 'function') window.clarity('event', name); } catch (error) { /* ignore */ } };
+    popup.querySelectorAll('[data-season-panel]').forEach((panel) => {
+      panel.hidden = panel.dataset.seasonPanel !== season;
+      if (!panel.hidden) panel.querySelector('[data-season-title]').id = 'seasonPopupTitle';
+    });
+    let previousFocus = null;
+    const close = () => {
+      popup.classList.remove('is-visible');
+      popup.hidden = true;
+      document.body.style.overflow = '';
+      track(`season_popup_closed_${season}`);
+      previousFocus?.focus();
+    };
+    const open = () => {
+      if (magazine && !magazine.hidden) return;
+      try { window.sessionStorage.setItem(key, '1'); } catch (error) { /* ignore */ }
+      previousFocus = document.activeElement;
+      popup.hidden = false;
+      popup.classList.add('is-visible');
+      document.body.style.overflow = 'hidden';
+      popup.querySelector('[data-season-close]').focus();
+      track(`season_popup_opened_${season}`);
+    };
+    popup.querySelector('[data-season-close]').addEventListener('click', close);
+    popup.addEventListener('click', (event) => {
+      if (event.target === popup) close();
+      if (event.target.closest('[data-season-cta]')) track(`season_popup_clicked_${season}`);
+    });
+    window.addEventListener('keydown', (event) => {
+      if (popup.hidden) return;
+      if (event.key === 'Escape') close();
+      if (event.key === 'Tab') {
+        const items = [...popup.querySelectorAll('button, a[href]')].filter((el) => el.getClientRects().length);
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+        if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+      }
+    });
+    window.setTimeout(open, 30000);
   })();
 </script>
 
