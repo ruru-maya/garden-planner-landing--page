@@ -2,6 +2,7 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "rewrites": [
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
     { "source": "/write", "destination": "/api/write" },
     { "source": "/blog/:slug", "destination": "/api/post?slug=:slug" },
     { "source": "/garden-tracker-for-better-harvests", "destination": "/api/post?slug=garden-tracker-for-better-harvests" },
